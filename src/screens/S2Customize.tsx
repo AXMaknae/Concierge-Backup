@@ -1,6 +1,7 @@
 import { useFlow } from '@/flow/FlowContext';
 import { REFERENCES } from '@/data/references';
 import { TEAM } from '@/data/team';
+import { POLL_WINDOW_LABEL } from '@/data/poll';
 import { Img, Button, Badge, Card } from '@/components/ui';
 import { NavBar, Timeline, TimelineNode } from '@/components/Timeline';
 import { IconArrowLeft, IconArrowRight, IconCalendar, IconWallet, IconUsers, IconSlack } from '@/components/Icon';
@@ -21,11 +22,11 @@ export function S2Customize() {
   const nodes: TimelineNode[] = [
     { key: 'A', label: 'SKT타워', place: ref.slots.a.place },
     state.mealsIncluded === 'dinner-only' || state.mealsIncluded === 'both'
-      ? { key: 'B', label: '저녁 (식사)', place: '컨시어지가 추천' }
+      ? { key: 'B', label: '저녁 (식사)', place: 'Concierge Agent가 추천' }
       : { key: 'B', label: '없음', empty: true },
     { key: 'C', label: ref.slots.c.label, place: ref.slots.c.place, highlight: true },
     state.mealsIncluded === 'after-only' || state.mealsIncluded === 'both'
-      ? { key: 'D', label: '애프터', place: '컨시어지가 추천' }
+      ? { key: 'D', label: '애프터', place: 'Concierge Agent가 추천' }
       : { key: 'D', label: '없음', empty: true },
   ];
 
@@ -63,7 +64,7 @@ export function S2Customize() {
                 <div className="text-[16px] font-bold text-ink-900 mt-2">{ref.slots.c.place}</div>
                 <div className="text-[13px] text-ink-500 mt-1">{ref.slots.c.menu} · 1인 {ref.slots.c.price.toLocaleString()}원</div>
                 <p className="text-[12px] text-ink-500 mt-3 leading-relaxed">
-                  ※ 이건 참고용이에요. 실제로는 팀 Poll 응답과 조건을 보고 컨시어지가 다시 추천해요.
+                  ※ 이건 참고용이에요. 실제로는 팀 Poll 응답과 조건을 보고 Concierge Agent가 다시 추천해요.
                 </p>
               </div>
             </Card>
@@ -90,7 +91,7 @@ export function S2Customize() {
               </div>
               {state.dateWindow === '다음 주' && (
                 <div className="text-[12px] text-ink-500 mt-3 inline-flex items-center gap-1">
-                  <IconCalendar size={12} /> 5/25 (월) – 5/31 (일) 범위 안에서 후보 슬롯 4개를 만들어요.
+                  <IconCalendar size={12} /> {POLL_WINDOW_LABEL} 범위 안에서 후보 슬롯 4개를 만들어요.
                 </div>
               )}
             </Card>

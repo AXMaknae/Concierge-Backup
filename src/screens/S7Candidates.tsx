@@ -1,8 +1,8 @@
 import { useFlow } from '@/flow/FlowContext';
-import { C_CANDIDATES, B_CANDIDATES, D_CANDIDATES, findC } from '@/data/candidates';
+import { B_CANDIDATES, D_CANDIDATES, findC } from '@/data/candidates';
 import { Img, Button, Badge, Card } from '@/components/ui';
 import { NavBar, Timeline, TimelineNode } from '@/components/Timeline';
-import { IconArrowLeft, IconArrowRight, IconStar, IconClock, IconMapPin, IconWallet, IconCheck, IconUsers, IconSparkles } from '@/components/Icon';
+import { IconArrowLeft, IconArrowRight, IconStar, IconMapPin, IconCheck, IconSparkles } from '@/components/Icon';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const C_SHORTLIST_IDS = ['c1', 'c3', 'c2'];
@@ -10,15 +10,13 @@ const B_SHORTLIST_IDS = ['b1', 'b2', 'b5'];
 const D_SHORTLIST_IDS = ['d1', 'd3'];
 
 export function S7Candidates() {
-  const { screen, state, set, goto } = useFlow();
-  const phase = screen === 'S7-2' ? 2 : 1;
-
-  if (phase === 1) return <Phase1 />;
-  return <Phase2 />;
+  const { screen } = useFlow();
+  if (screen === 'S7-2') return <Phase2 />;
+  return <Phase1 />;
 }
 
 function Phase1() {
-  const { state, set, goto } = useFlow();
+  const { set, goto } = useFlow();
   const cs = C_SHORTLIST_IDS.map((id) => findC(id));
 
   const onPick = (id: string) => {
@@ -39,7 +37,7 @@ function Phase1() {
       <div className="max-w-[1240px] mx-auto px-8 py-10">
         <Badge tone="brand">5단계 / 5단계 · 메인 활동 (C) 선택</Badge>
         <h1 className="text-[28px] font-bold text-ink-900 mt-2">셋 중에 어디가 좋을까요?</h1>
-        <p className="text-[15px] text-ink-500 mt-1">컨시어지가 추린 C 후보 3곳이에요. 마음에 드는 곳을 하나 골라주세요.</p>
+        <p className="text-[15px] text-ink-500 mt-1">Concierge Agent가 추린 C 후보 3곳이에요. 마음에 드는 곳을 하나 골라주세요.</p>
 
         <div className="grid grid-cols-3 gap-5 mt-8">
           {cs.map((c, i) => (
@@ -55,7 +53,7 @@ function Phase1() {
               <Card className="overflow-hidden h-full relative">
                 {i === 0 && (
                   <div className="absolute top-3 left-3 z-10">
-                    <Badge tone="brand">⭐ 컨시어지 추천</Badge>
+                    <Badge tone="brand">⭐ Concierge Agent 추천</Badge>
                   </div>
                 )}
                 <Img src={c.image} className="w-full h-[220px] object-cover group-hover:scale-105 transition-transform duration-500" />

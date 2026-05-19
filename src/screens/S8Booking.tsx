@@ -43,7 +43,7 @@ export function S8Booking() {
       <NavBar />
       <div className="max-w-[920px] mx-auto px-8 py-16">
         <Badge tone="brand">예약 진행 중</Badge>
-        <h1 className="text-[28px] font-bold text-ink-900 mt-2">컨시어지가 예약을 잡고 있어요.</h1>
+        <h1 className="text-[28px] font-bold text-ink-900 mt-2">Concierge Agent가 예약을 잡고 있어요.</h1>
         <p className="text-[15px] text-ink-500 mt-1">잠시만 기다려주세요. 결제는 회사 카드로 자동 처리돼요.</p>
 
         <Card className="mt-8 p-7">

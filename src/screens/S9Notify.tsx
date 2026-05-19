@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { useFlow } from '@/flow/FlowContext';
 import { TEAM } from '@/data/team';
 import { findC, B_CANDIDATES, D_CANDIDATES } from '@/data/candidates';
+import { EVENT_FULL_LABEL, EVENT_DATE_LONG, EVENT_TIME_LABEL } from '@/data/poll';
 import { Card, Button, Badge } from '@/components/ui';
 import { NavBar } from '@/components/Timeline';
 import { IconSlack, IconCalendar, IconCheck, IconSend, IconMapPin, IconClock, IconExternal, IconSparkles } from '@/components/Icon';
@@ -13,6 +14,11 @@ export function S9Notify() {
   const b = state.pickedBIds[0] ? B_CANDIDATES.find((x) => x.id === state.pickedBIds[0])! : B_CANDIDATES[0];
   const d = state.pickedDIds[0] ? D_CANDIDATES.find((x) => x.id === state.pickedDIds[0])! : D_CANDIDATES[0];
   const [sent, setSent] = useState(false);
+
+  const dietaryNotes = TEAM.members
+    .filter((m) => m.vegan || m.shellfish)
+    .map((m) => `${m.name}님 ${m.vegan ? '비건' : '갑각류 X'} 메뉴`)
+    .join(' / ');
 
   return (
     <div className="bg-ink-50 min-h-screen">
@@ -35,19 +41,21 @@ export function S9Notify() {
                 <div className="w-10 h-10 rounded-[8px] bg-brand-500 text-white flex items-center justify-center font-bold shrink-0">팀</div>
                 <div className="flex-1">
                   <div className="flex items-baseline gap-2">
-                    <div className="font-bold text-ink-900 text-[14px]">팀 컨시어지</div>
+                    <div className="font-bold text-ink-900 text-[14px]">Concierge Agent</div>
                     <Badge tone="neutral">APP</Badge>
                   </div>
                   <div className="text-[14px] text-ink-700 mt-2 leading-relaxed">
                     <p>🌿 5월 {TEAM.shortName} 회식 확정됐어요!</p>
                     <div className="mt-3 space-y-2 bg-ink-50 rounded-[12px] p-3">
-                      <Row icon={<IconCalendar size={13} />} text="5/29 (금) 18:30 – 22:30" />
+                      <Row icon={<IconCalendar size={13} />} text={EVENT_FULL_LABEL} />
                       <Row icon={<IconMapPin size={13} />} text={`B · ${b.name} → C · ${c.name} → D · ${d.name}`} />
-                      <Row icon={<IconClock size={13} />} text="집결: 18:30 어반밀 (성수)" />
+                      <Row icon={<IconClock size={13} />} text={`집결: 18:30 ${b.name} (${b.area})`} />
                     </div>
-                    <div className="mt-3 text-[12px] text-ink-600">
-                      <strong>🌱 식사 배려:</strong> 최예린님 비건 메뉴 / 한지수님 갑각류 X 메뉴 따로 준비돼있어요.
-                    </div>
+                    {dietaryNotes && (
+                      <div className="mt-3 text-[12px] text-ink-600">
+                        <strong>🌱 식사 배려:</strong> {dietaryNotes} 따로 준비돼있어요.
+                      </div>
+                    )}
                     <div className="mt-2 text-[12px] text-ink-600">
                       <strong>💳 결제:</strong> 회사 카드로 일괄 처리됨
                     </div>
@@ -73,8 +81,8 @@ export function S9Notify() {
             <div className="p-5">
               <div className="text-[18px] font-bold text-ink-900">[회식] {TEAM.shortName} · {c.name}</div>
               <div className="mt-3 space-y-2 text-[13px] text-ink-700">
-                <Row icon={<IconCalendar size={13} />} text="2026년 5월 29일 (금) 18:30 – 22:30" />
-                <Row icon={<IconMapPin size={13} />} text="시작: 어반밀 (서울 성동구 성수동)" />
+                <Row icon={<IconCalendar size={13} />} text={`${EVENT_DATE_LONG} ${EVENT_TIME_LABEL}`} />
+                <Row icon={<IconMapPin size={13} />} text={`시작: ${b.name} (${b.area})`} />
                 <Row icon={<IconClock size={13} />} text="총 4시간" />
               </div>
 
@@ -99,7 +107,7 @@ export function S9Notify() {
               <div className="mt-4 pt-4 border-t border-ink-100">
                 <div className="text-[12px] font-bold text-ink-400 uppercase tracking-wider mb-2">설명</div>
                 <div className="text-[12px] text-ink-600 leading-relaxed">
-                  18:30 어반밀 모임 (저녁) → 20:00 마음공방 도자기 클래스 → 21:45 한남 와인바 르베르 (애프터). 결제는 회사 카드로 일괄.
+                  18:30 {b.name} 모임 (저녁) → 20:00 {c.name} ({c.signature}) → 21:45 {d.name} (애프터). 결제는 회사 카드로 일괄.
                 </div>
               </div>
             </div>

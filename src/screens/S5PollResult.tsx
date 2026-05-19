@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import { useFlow } from '@/flow/FlowContext';
 import { TEAM } from '@/data/team';
-import { POLL_SLOTS, POLL_RESPONSES, BEST_SLOT_ID } from '@/data/poll';
+import { POLL_SLOTS, POLL_RESPONSES, BEST_SLOT_ID, EVENT_FULL_LABEL } from '@/data/poll';
 import { Button, Card, Badge } from '@/components/ui';
 import { NavBar } from '@/components/Timeline';
 import { IconArrowRight, IconCheck, IconClose, IconSparkles } from '@/components/Icon';
@@ -87,24 +87,27 @@ export function S5PollResult() {
           <div className="space-y-4">
             <Card className="p-5 border-2 border-amber-100">
               <div className="text-[12px] font-bold text-amber-700 uppercase tracking-wider mb-3">⚠ 식사 제약</div>
-              {TEAM.members.filter((m) => m.vegan || m.shellfish).map((m) => (
-                <div key={m.name} className="flex items-start gap-2 mb-2 last:mb-0">
-                  <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-[14px]">{m.emoji}</div>
-                  <div>
-                    <div className="text-[13px] font-bold text-ink-900">{m.name}</div>
-                    <div className="text-[12px] text-ink-600 mt-0.5">{m.vegan ? '비건' : ''}{m.shellfish ? '갑각류 알레르기' : ''}</div>
+              {TEAM.members.filter((m) => m.vegan || m.shellfish).map((m) => {
+                const notes = [m.vegan && '비건', m.shellfish && '갑각류 알레르기'].filter(Boolean).join(' · ');
+                return (
+                  <div key={m.name} className="flex items-start gap-2 mb-2 last:mb-0">
+                    <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-[14px]">{m.emoji}</div>
+                    <div>
+                      <div className="text-[13px] font-bold text-ink-900">{m.name}</div>
+                      <div className="text-[12px] text-ink-600 mt-0.5">{notes}</div>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </Card>
 
             <Card className="p-5">
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-7 h-7 rounded-full bg-brand-50 flex items-center justify-center"><IconSparkles size={14} className="text-brand-600" /></div>
-                <div className="text-[13px] font-bold text-ink-900">컨시어지 분석</div>
+                <div className="text-[13px] font-bold text-ink-900">Concierge Agent 분석</div>
               </div>
               <ul className="text-[13px] text-ink-700 leading-relaxed space-y-1.5">
-                <li>· 5/29(금) 18:30 슬롯이 <span className="font-bold text-brand-700">10/10 가능</span></li>
+                <li>· {EVENT_FULL_LABEL} 슬롯이 <span className="font-bold text-brand-700">10/10 가능</span></li>
                 <li>· 5/30(토)도 7/10 가능 — 백업 슬롯</li>
                 <li>· 비건 1명, 갑각류 1명 — 메뉴 필터링 반영</li>
                 <li>· 본근무지 SKT타워에서 30분 이내 동선 권장</li>

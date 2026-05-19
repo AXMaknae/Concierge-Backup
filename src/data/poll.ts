@@ -5,6 +5,15 @@ export type Slot = {
   time: string; // "18:30 – 22:30"
 };
 
+// 시나리오 단일 소스: 데모 일정과 마감 라벨
+export const EVENT_DATE_LABEL = '5/29 (금)';
+export const EVENT_TIME_LABEL = '18:30 – 22:30';
+export const EVENT_FULL_LABEL = `${EVENT_DATE_LABEL} ${EVENT_TIME_LABEL}`;
+export const EVENT_DATE_LONG = '2026년 5월 29일 (금)';
+export const POLL_WINDOW_LABEL = '5/25 (월) – 5/31 (일)';
+export const POLL_DEADLINE_LABEL = '5/27 (수) 오후 3:24';
+export const POLL_DEADLINE_COUNTDOWN = '47:12:30';
+
 export const POLL_SLOTS: Slot[] = [
   { id: 's1', label: '슬롯 1', date: '5/29 (금)', time: '18:30 – 22:30' },
   { id: 's2', label: '슬롯 2', date: '5/30 (토)', time: '17:00 – 21:00' },

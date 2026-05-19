@@ -8,12 +8,12 @@ export type ScreenId = 'S0' | 'S1' | 'S2' | 'S3' | 'S4' | 'S5' | 'S6' | 'S7-1' |
 export type FlowState = {
   selectedReferenceId: string;
   dateWindow: '다음 주' | '2주 내' | '한 달 내' | '직접 지정';
-  customDate?: string;
   mealsIncluded: 'dinner-only' | 'after-only' | 'both' | 'none';
   budgetPerPerson: number;
   partySize: number;
   slackChannel: string;
   pollDeadlineHours: number;
+  remindNonResponders: boolean;
   vibePref: '조용한' | '활동적' | '식사·문화';
   dietaryNotes: DietaryOption[];
   pickedCId?: string;
@@ -29,6 +29,7 @@ const INITIAL: FlowState = {
   partySize: TEAM.size,
   slackChannel: '#design-product',
   pollDeadlineHours: 48,
+  remindNonResponders: true,
   vibePref: '조용한',
   dietaryNotes: ['비건', '갑각류 알레르기'],
   pickedCId: undefined,

@@ -23,29 +23,6 @@ export type Reference = {
 
 export const REFERENCES: Reference[] = [
   {
-    id: 'r1',
-    teamName: 'People팀',
-    division: 'People실',
-    size: 7,
-    vibe: '조용한',
-    date: '2026-03-21',
-    budgetPerPerson: 90000,
-    similarity: 3,
-    tags: ['2주 안에 가능', '본부 유사', '조용한'],
-    cover: img('leather', 0, 800, 600),
-    cardImages: [img('leather', 1), img('wine', 1), img('korean', 0)],
-    review: {
-      author: '김희진 People매니저',
-      text: '손으로 뭔가 만드는 동안 평소 회의에서 못 보던 면들이 보였어요. 와인까지 이어지니 자연스럽게 깊은 얘기가 나오더라구요.',
-    },
-    slots: {
-      a: { label: 'SKT타워', place: '서울 중구 을지로 65', time: '18:00 퇴근' },
-      b: { label: '저녁', place: '성수 어반밀', time: '18:30 – 20:00', image: img('korean', 1), menu: '한식 코스', price: 32000 },
-      c: { label: '메인 활동', place: '성수 마음공방 (가죽 공예)', time: '20:00 – 21:30', image: img('leather', 0), menu: '카드지갑 만들기', price: 38000 },
-      d: { label: '애프터', place: '한남 와인바 르베르', time: '21:45 – 22:30', image: img('wine', 0), menu: '내추럴 와인', price: 20000 },
-    },
-  },
-  {
     id: 'r2',
     teamName: 'Brand 1팀',
     division: 'Brand Marketing실',

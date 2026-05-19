@@ -2,7 +2,8 @@ import { useEffect, useState, useRef, useCallback, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useFlow } from '@/flow/FlowContext';
 import { TEAM } from '@/data/team';
-import { C_CANDIDATES, B_CANDIDATES, D_CANDIDATES, findC } from '@/data/candidates';
+import { C_CANDIDATES, B_CANDIDATES, D_CANDIDATES } from '@/data/candidates';
+import { EVENT_FULL_LABEL } from '@/data/poll';
 import { Img, Badge, Button, Card } from '@/components/ui';
 import { NavBar } from '@/components/Timeline';
 import {
@@ -14,11 +15,6 @@ import {
   IconStar,
   IconCheck,
   IconClose,
-  IconMapPin,
-  IconClock,
-  IconWallet,
-  IconUsers,
-  IconExternal,
   IconSparkles,
 } from '@/components/Icon';
 import { img } from '@/data/images';
@@ -200,7 +196,7 @@ export function S6Reasoning() {
       <NavBar
         right={
           <>
-            <Badge tone="brand">컨시어지가 작업 중</Badge>
+            <Badge tone="brand">Concierge Agent가 작업 중</Badge>
             <Button size="sm" variant={paused ? 'primary' : 'weak'} onClick={() => setPaused((p) => !p)}>
               {paused ? <><IconPlay size={12} /> 재생</> : <><IconPause size={12} /> 일시정지</>}
             </Button>
@@ -222,7 +218,7 @@ export function S6Reasoning() {
                 <IconSparkles size={16} />
               </div>
               <div>
-                <div className="text-[14px] font-bold text-ink-900">팀 컨시어지</div>
+                <div className="text-[14px] font-bold text-ink-900">Concierge Agent</div>
                 <div className="text-[11px] text-ink-500">{done ? '준비 완료' : '추론 중…'}</div>
               </div>
             </div>
@@ -357,7 +353,7 @@ function SectionView({
 function BriefCard({ flow }: { flow: ReturnType<typeof useFlow>['state'] }) {
   const items = [
     { label: '본근무지', val: 'SKT타워 (서울 중구 을지로 65)' },
-    { label: '일정', val: '5/29 (금) 18:30 – 22:30 · 10/10명 가능' },
+    { label: '일정', val: `${EVENT_FULL_LABEL} · 10/10명 가능` },
     { label: '인원·예산', val: `${TEAM.size}명 · 1인 ${flow.budgetPerPerson.toLocaleString()}원` },
     { label: '성향', val: `${flow.vibePref} 분위기` },
     { label: '제약', val: '비건 1명 · 갑각류 알레르기 1명' },
@@ -486,13 +482,13 @@ function MapView({ title, pins }: { title: string; pins: { id: string; name: str
           <line x1="0" y1="75%" x2="100%" y2="80%" stroke="#cbd5d8" strokeWidth="8" strokeLinecap="round" opacity="0.5" />
         </svg>
         {/* SKT 타워 (home) */}
-        <Pin x="20%" y="55%" home label="SKT타워" />
+        <Pin x="20%" y="55%" home label="SKT타워" delay={0} />
         {/* candidate pins */}
-        <Pin x="58%" y="40%" label="성수 마음공방" walk="20분" tone="brand" />
-        <Pin x="62%" y="55%" label="성수 LOOM" walk="22분" tone="brand" />
-        <Pin x="48%" y="70%" label="한남 센티드아워" walk="25분" tone="brand" />
-        <Pin x="52%" y="78%" label="한남 리움" walk="24분" />
-        <Pin x="88%" y="32%" label="강남 BLINK" walk="35분" tone="warn" />
+        <Pin x="58%" y="40%" label="성수 마음공방" walk="20분" tone="brand" delay={0.1} />
+        <Pin x="62%" y="55%" label="성수 LOOM" walk="22분" tone="brand" delay={0.18} />
+        <Pin x="48%" y="70%" label="한남 센티드아워" walk="25분" tone="brand" delay={0.26} />
+        <Pin x="52%" y="78%" label="한남 리움" walk="24분" delay={0.34} />
+        <Pin x="88%" y="32%" label="강남 BLINK" walk="35분" tone="warn" delay={0.42} />
       </div>
       <div className="mt-3 flex flex-wrap gap-3 text-[11px] text-ink-500">
         <Legend tone="ink" label="본근무지" />
@@ -502,11 +498,11 @@ function MapView({ title, pins }: { title: string; pins: { id: string; name: str
     </Card>
   );
 }
-function Pin({ x, y, label, walk, home, tone = 'ink' }: { x: string; y: string; label: string; walk?: string; home?: boolean; tone?: 'brand' | 'warn' | 'ink' }) {
+function Pin({ x, y, label, walk, home, tone = 'ink', delay = 0 }: { x: string; y: string; label: string; walk?: string; home?: boolean; tone?: 'brand' | 'warn' | 'ink'; delay?: number }) {
   const color = home ? 'bg-ink-900' : tone === 'brand' ? 'bg-brand-500' : tone === 'warn' ? 'bg-amber-500' : 'bg-ink-700';
   return (
     <div className="absolute" style={{ left: x, top: y, transform: 'translate(-50%, -100%)' }}>
-      <motion.div initial={{ scale: 0, y: -8 }} animate={{ scale: 1, y: 0 }} transition={{ delay: Math.random() * 0.4 }}>
+      <motion.div initial={{ scale: 0, y: -8 }} animate={{ scale: 1, y: 0 }} transition={{ delay }}>
         <div className={`px-2 py-1 rounded-md text-white text-[10px] font-bold whitespace-nowrap ${color} shadow-elev mb-1`}>
           {home ? '🏢 ' : ''}{label}{walk && <span className="ml-1 opacity-80 tabular">· {walk}</span>}
         </div>

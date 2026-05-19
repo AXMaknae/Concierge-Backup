@@ -92,7 +92,7 @@ export function S0Discovery() {
             />
             <Button size="md" onClick={onSubmit}>
               <IconSparkles size={16} />
-              컨시어지에게 맡기기
+              Concierge Agent에게 맡기기
             </Button>
           </div>
           <div className="px-5 pb-4 flex flex-wrap items-center gap-2">

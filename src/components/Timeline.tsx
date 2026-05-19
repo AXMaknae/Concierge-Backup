@@ -71,7 +71,7 @@ export function NavBar({ left, right }: { left?: ReactNode; right?: ReactNode })
       <div className="max-w-[1440px] mx-auto h-[60px] px-8 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-[10px] bg-brand-500 text-white flex items-center justify-center font-bold">팀</div>
-          <div className="font-bold text-ink-900">팀 컨시어지</div>
+          <div className="font-bold text-ink-900">Concierge Agent</div>
           {left}
         </div>
         <div className="flex items-center gap-3">{right}</div>

@@ -1,13 +1,13 @@
 import { useFlow } from '@/flow/FlowContext';
 import { TEAM } from '@/data/team';
-import { POLL_SLOTS, DIETARY_OPTIONS } from '@/data/poll';
+import { POLL_SLOTS, DIETARY_OPTIONS, POLL_DEADLINE_LABEL } from '@/data/poll';
 import { Button, Card, Badge } from '@/components/ui';
 import { NavBar } from '@/components/Timeline';
-import { IconArrowLeft, IconArrowRight, IconSlack, IconClock, IconSend, IconCheck } from '@/components/Icon';
+import { IconArrowLeft, IconSlack, IconClock, IconSend, IconCheck } from '@/components/Icon';
 import { motion } from 'framer-motion';
 
 export function S3PollPreview() {
-  const { state, goto } = useFlow();
+  const { state, set, goto } = useFlow();
 
   return (
     <div className="bg-ink-50 min-h-screen">
@@ -37,7 +37,7 @@ export function S3PollPreview() {
                 <div className="w-10 h-10 rounded-[8px] bg-brand-500 text-white flex items-center justify-center font-bold shrink-0">팀</div>
                 <div className="flex-1">
                   <div className="flex items-baseline gap-2">
-                    <div className="font-bold text-ink-900 text-[14px]">팀 컨시어지</div>
+                    <div className="font-bold text-ink-900 text-[14px]">Concierge Agent</div>
                     <Badge tone="neutral">APP</Badge>
                     <div className="text-[11px] text-ink-500">오후 3:24</div>
                   </div>
@@ -80,7 +80,7 @@ export function S3PollPreview() {
 
                   <div className="mt-4 flex items-center justify-between">
                     <div className="text-[12px] text-ink-500 inline-flex items-center gap-1">
-                      <IconClock size={12} /> 응답 마감: 48시간 후 (5/18 (일) 오후 3:24)
+                      <IconClock size={12} /> 응답 마감: {state.pollDeadlineHours}시간 후 ({POLL_DEADLINE_LABEL})
                     </div>
                     <div className="px-3 py-1.5 rounded-[8px] bg-brand-500 text-white text-[12px] font-semibold pointer-events-none">
                       답변하기
@@ -118,7 +118,13 @@ export function S3PollPreview() {
               <div className="space-y-2">
                 {[24, 48, 72].map((h) => (
                   <label key={h} className="flex items-center gap-2 cursor-pointer">
-                    <input type="radio" name="dl" className="w-4 h-4 accent-brand-500" defaultChecked={h === 48} />
+                    <input
+                      type="radio"
+                      name="dl"
+                      className="w-4 h-4 accent-brand-500"
+                      checked={state.pollDeadlineHours === h}
+                      onChange={() => set('pollDeadlineHours', h)}
+                    />
                     <span className="text-[13px] text-ink-700">{h}시간 후 마감</span>
                   </label>
                 ))}
@@ -127,12 +133,25 @@ export function S3PollPreview() {
 
             <Card className="p-5">
               <div className="text-[12px] font-bold text-ink-400 uppercase tracking-wider mb-3">미응답자 자동 리마인드</div>
-              <label className="flex items-center justify-between cursor-pointer">
+              <button
+                type="button"
+                onClick={() => set('remindNonResponders', !state.remindNonResponders)}
+                className="w-full flex items-center justify-between cursor-pointer"
+                aria-pressed={state.remindNonResponders}
+              >
                 <span className="text-[13px] text-ink-700">24시간 후 자동 알림</span>
-                <div className="w-10 h-6 rounded-full bg-brand-500 relative">
-                  <div className="absolute top-0.5 right-0.5 w-5 h-5 bg-white rounded-full shadow-sm" />
-                </div>
-              </label>
+                <span
+                  className={`w-10 h-6 rounded-full relative transition-colors ${
+                    state.remindNonResponders ? 'bg-brand-500' : 'bg-ink-200'
+                  }`}
+                >
+                  <span
+                    className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow-sm transition-all ${
+                      state.remindNonResponders ? 'right-0.5' : 'left-0.5'
+                    }`}
+                  />
+                </span>
+              </button>
             </Card>
 
             <Button variant="primary" size="xl" className="w-full" onClick={() => goto('S4')}>

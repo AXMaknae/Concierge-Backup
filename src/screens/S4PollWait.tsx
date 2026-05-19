@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useFlow } from '@/flow/FlowContext';
 import { TEAM } from '@/data/team';
-import { POLL_SLOTS, POLL_RESPONSES } from '@/data/poll';
+import { POLL_SLOTS, POLL_RESPONSES, POLL_DEADLINE_LABEL, POLL_DEADLINE_COUNTDOWN } from '@/data/poll';
 import { Button, Card, Badge } from '@/components/ui';
 import { NavBar } from '@/components/Timeline';
 import { IconArrowRight, IconCheck, IconClock, IconSend } from '@/components/Icon';
@@ -11,11 +11,8 @@ export function S4PollWait() {
   const { goto } = useFlow();
   const [elapsed, setElapsed] = useState(0); // ms scaled
   const [respondedCount, setRespondedCount] = useState(0);
-  const [paused] = useState(false);
 
-  // Scale: 1 real sec = 1000ms — we treat respondedAt as ms but accelerated.
   useEffect(() => {
-    if (paused) return;
     const start = Date.now();
     const tick = () => {
       const delta = (Date.now() - start) * 1.6; // accelerate
@@ -26,7 +23,7 @@ export function S4PollWait() {
     };
     const id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
-  }, [paused]);
+  }, []);
 
   const percent = (respondedCount / TEAM.size) * 100;
   const allDone = respondedCount === TEAM.size;
@@ -133,8 +130,8 @@ export function S4PollWait() {
           <div className="space-y-3">
             <Card className="p-5">
               <div className="flex items-center gap-2 text-ink-700 text-[13px] mb-2"><IconClock size={14} /> 마감까지</div>
-              <div className="text-[28px] font-bold text-ink-900 tabular">47:12:30</div>
-              <div className="text-[12px] text-ink-500 mt-1">5/18 (일) 오후 3:24</div>
+              <div className="text-[28px] font-bold text-ink-900 tabular">{POLL_DEADLINE_COUNTDOWN}</div>
+              <div className="text-[12px] text-ink-500 mt-1">{POLL_DEADLINE_LABEL}</div>
             </Card>
 
             <Card className="p-5 space-y-2">
